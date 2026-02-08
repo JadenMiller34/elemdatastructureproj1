@@ -122,7 +122,7 @@ public class PsalmsReaderMain {
 				}
 				// Error message specifically for missing file
 				catch (java.io.FileNotFoundException e) {
-					System.out.println("ERROR: file was not found, please verify that is is there");
+					System.out.println("ERROR: bible-psalms.txt was not found, please verify that is is there");
 				}
 
 				// All Exceptions come here for graceful termination
