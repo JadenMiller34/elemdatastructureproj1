@@ -65,7 +65,8 @@ public class PsalmsReaderMain {
 						}
 						// validates that the chapter is a positive integer
 						if (chapter < 0) {
-							System.out.println("ERROR: Chapter must be a positive integer, please enter another verse");
+							System.out
+									.println("ERROR: Chapter must be a positive integer, please enter another chapter");
 							badNumber = true;
 						}
 
