@@ -88,9 +88,7 @@ public class PsalmsWordCountUnsorted {
 		} // END try
 		catch (Exception e) {
 // All Exceptions come here for graceful termination
-//			System.out.println("PsalmsReaderMain Error: " + e);
-//		} // END catch
-		}
-	}
-} // END main
-// END class
+			System.out.println("PsalmsReaderMain Error: " + e);
+		} // END catch
+	} // END main
+}// END class
