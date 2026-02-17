@@ -90,9 +90,8 @@ public class BibleWordCountUnsorted {
 		} // END try
 		catch (Exception e) {
 // All Exceptions come here for graceful termination
-//			System.out.println("PsalmsReaderMain Error: " + e);
-//		} // END catch
-		}
-	}
-} // END main
+			System.out.println("PsalmsReaderMain Error: " + e);
+		} // END catch
+	}// END main
+} // END class
 // END class
