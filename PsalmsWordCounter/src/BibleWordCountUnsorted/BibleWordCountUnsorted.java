@@ -38,7 +38,6 @@ public class BibleWordCountUnsorted {
 			lastIndex = lastIndex + 1;
 		}
 		return lastIndex;
-
 	}
 
 	/**
