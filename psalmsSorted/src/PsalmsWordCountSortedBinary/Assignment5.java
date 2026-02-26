@@ -1,4 +1,4 @@
-package psalmsSorted;
+package PsalmsWordCountSortedBinary;
 
 import java.io.File;
 import java.util.Scanner;
@@ -6,7 +6,7 @@ import java.util.Scanner;
 /**
  * PsalmsReaderMain class - Template for Assignment-5
  * 
- * @author TMyatt
+ * @author Jmiller34
  *
  */
 public class Assignment5 {
@@ -46,40 +46,42 @@ public class Assignment5 {
 	 * @return number of words in the list
 	 */
 
-	static void addWordToSortedList(String inWord) {
+	static int addWordToSortedList(String inWord) {
 		boolean foundWord = false;
-		for (int i = 0; i < lastIndex; i++) {
+		int left = 0;
+		int right = lastIndex - 1;
+		while (left <= right) {
+			int middle = (left + right) / 2;
+			int var = inWord.compareToIgnoreCase(words[middle]);
+			if (var > 0) {
+				left = middle + 1;
+				compareStringCount++;
 
-			compareStringCount++;
-			if (inWord.compareToIgnoreCase(words[i]) == 0) {
-				count[i]++;
-				foundWord = true;
-				break;
 			}
-			if (inWord.compareToIgnoreCase(words[i]) < 0) {
-				for (int j = lastIndex; j > i; j--) {
-					words[j] = words[j - 1];
-					count[j] = count[j - 1];
-					moveStringCount++;
-				}
-				words[i] = inWord;
-				count[i] = 1;
-				moveStringCount++;
-				lastIndex++;
-				foundWord = true;
-				break;
+			if (var < 0) {
+				right = middle - 1;
+				compareStringCount++;
+
 			}
-			if (inWord.compareToIgnoreCase(words[i]) > 0) {
-				continue;
+			if (var == 0) {
+				count[middle]++;
+				foundWord = true;
+				compareStringCount++;
+				break;
 			}
 		}
-
 		if (!foundWord) {
-			words[lastIndex] = inWord;
-			count[lastIndex] = 1;
-			moveStringCount++;
+			for (int j = lastIndex - 1; j >= left; j--) {
+				words[j + 1] = words[j];
+				count[j + 1] = count[j];
+				moveStringCount++;
+			}
+			words[left] = inWord;
+			count[left] = 1;
 			lastIndex++;
+			moveStringCount++;
 		}
+		return lastIndex;
 	}
 
 	/**
