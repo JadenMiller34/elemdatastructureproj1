@@ -25,6 +25,7 @@ public class Assignment5 {
 
 	static int addWordToList(String inWord) {
 		boolean found = false;
+
 		for (int i = 0; i < lastIndex; i++) {
 			if (words[i] != null && words[i].equalsIgnoreCase(inWord)) {
 				count[i] = count[i] + 1;
@@ -48,14 +49,17 @@ public class Assignment5 {
 
 	static void addWordToSortedList(String inWord) {
 		boolean foundWord = false;
-		for (int i = 0; i < lastIndex; i++) {
 
+		for (int i = 0; i < lastIndex; i++) {
 			compareStringCount++;
+
+			// If statement checks to see if inWord comes before the current word index
 			if (inWord.compareToIgnoreCase(words[i]) == 0) {
 				count[i]++;
 				foundWord = true;
 				break;
 			}
+			// Checks to see if the input word and the current index are equal
 			if (inWord.compareToIgnoreCase(words[i]) < 0) {
 				for (int j = lastIndex; j > i; j--) {
 					words[j] = words[j - 1];
@@ -69,11 +73,13 @@ public class Assignment5 {
 				foundWord = true;
 				break;
 			}
+			// If statement checks if inWord comes after word index and if so keeps
+			// searching
 			if (inWord.compareToIgnoreCase(words[i]) > 0) {
 				continue;
 			}
 		}
-
+		// Adds the word if it is not currently in the array
 		if (!foundWord) {
 			words[lastIndex] = inWord;
 			count[lastIndex] = 1;

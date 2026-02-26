@@ -53,16 +53,19 @@ public class Assignment5 {
 		while (left <= right) {
 			int middle = (left + right) / 2;
 			int var = inWord.compareToIgnoreCase(words[middle]);
+			// if inWord is after the middle word
 			if (var > 0) {
 				left = middle + 1;
 				compareStringCount++;
 
 			}
+			// if inWord is before the middle word
 			if (var < 0) {
 				right = middle - 1;
 				compareStringCount++;
 
 			}
+			// if inWord is the middle word
 			if (var == 0) {
 				count[middle]++;
 				foundWord = true;
@@ -70,12 +73,14 @@ public class Assignment5 {
 				break;
 			}
 		}
+		// moves everything to the right of where the new wordshould go
 		if (!foundWord) {
 			for (int j = lastIndex - 1; j >= left; j--) {
 				words[j + 1] = words[j];
 				count[j + 1] = count[j];
 				moveStringCount++;
 			}
+			// adds word if not in words array
 			words[left] = inWord;
 			count[left] = 1;
 			lastIndex++;
