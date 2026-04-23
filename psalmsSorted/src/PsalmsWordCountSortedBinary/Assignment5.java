@@ -10,8 +10,8 @@ import java.util.Scanner;
  *
  */
 public class Assignment5 {
-	static String words[] = new String[3000];
-	static int count[] = new int[3000];
+	static String words[] = new String[15000];
+	static int count[] = new int[15000];
 	static int lastIndex = 0;
 	static long compareStringCount = 0;
 	static long moveStringCount = 0;
@@ -122,8 +122,9 @@ public class Assignment5 {
 	public static void main(String[] args) {
 		try {
 // Open the required text file for sequential read
-			Scanner inputFile = new Scanner(new File("bible-psalms.txt"));
+			Scanner inputFile = new Scanner(new File("bible-complete10.txt"));
 // Check for EOF, read the next line, and display it
+			long milliTime = System.nanoTime() / 1000000;
 			while (inputFile.hasNextLine()) {
 				String inLine, verse;
 				String[] verseParsed;
@@ -135,9 +136,12 @@ public class Assignment5 {
 //addWordToSortedList(s.toLowerCase());
 				}
 			}
+			milliTime = System.nanoTime() / 1000000 - milliTime;
+			System.out.println("Elapsed Time: " + (float) milliTime / 1000.0);
 // Close the required file when EOF is reached
 			inputFile.close();
 			printWordList(1000);
+
 		} // END try
 		catch (Exception e) {
 // All Exceptions come here for graceful termination
